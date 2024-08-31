@@ -3,7 +3,7 @@
  * Copyright (c) 2023-2024 Qualcomm Innovation Center, Inc. All rights reserved.
  */
 
-#include "dsi-panel-ext-bridge-4k30p.dtsi"
+#include "dsi-panel-ext-bridge-rb3gen2.dtsi"
 #include "dsi-panel-ext-bridge-1080p.dtsi"
 #include "qcm6490-sde-display.dtsi"
 
@@ -76,7 +76,7 @@
 	/delete-property/ ibb-supply;
 
 	vddio-supply = <&vreg_l8c_1p62>;
-	qcom,dsi-default-panel = <&dsi_ext_bridge_4k30p>;
+	qcom,dsi-default-panel = <&dsi_ext_bridge_rb3gen2>;
 	boot-panel-param = "disabled";
 
 	ports {
@@ -112,13 +112,10 @@
 	qcom,dp-low-power-hw-hpd;
 	vdda-1p2-supply = <&vreg_l6b_1p2>;
 	vdda-0p9-supply = <&vreg_l10c_0p88>;
-	pinctrl-names = "mdss_dp_hpd_active", "mdss_dp_hpd_tlmm",
-			"mdss_dp_hpd_ctrl", "mdss_dp_active", "mdss_dp_sleep";
+	pinctrl-names = "mdss_dp_active", "mdss_dp_sleep", "mdss_dp_hpd_active";
 	pinctrl-0 = <&edp_hpd_ctrl>;
-	pinctrl-1 = <&edp_hpd_ctrl>;
-	pinctrl-2 = <&edp_hpd_ctrl>;
-	pinctrl-3 = <&edp_hpd_ctrl>;
-	pinctrl-4 = <&edp_hpd_ctrl>;
+	pinctrl-1 = <&edp_hpd_default>;
+	pinctrl-2 = <&edp_hpd_default>;
 	qcom,dp-hpd-gpio = <&tlmm 60 0>;
 	qcom,dp-gpio-aux-switch;
 	qcom,edp-vcc-en-gpio = <&tlmm 80 0>;
@@ -128,6 +125,19 @@
 };
 
 &tlmm {
+	edp_hpd_default: hpd_default@60 {
+		mux {
+			pins = "gpio60";
+			function = "gpio";
+		};
+
+		config {
+			pins = "gpio60";
+			bias-disable;
+			input-enable;
+			drive-strength = <2>;
+		};
+	};
 	edp_hpd_ctrl: hpd_ctrl@60 {
 		mux {
 			pins = "gpio60";
