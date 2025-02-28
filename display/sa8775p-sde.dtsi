@@ -370,6 +370,9 @@
 				"pixel_clk", "pixel_clk_rcg",
 				"esc_clk", "xo";
 
+		vdda-1p2-supply = <&vreg_l1c>;
+		refgen-supply = <&refgen>;
+
 		qcom,ctrl-supply-entries {
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -419,6 +422,9 @@
 		clock-names = "byte_clk", "byte_clk_rcg", "byte_intf_clk",
 				"pixel_clk", "pixel_clk_rcg",
 				"esc_clk", "xo";
+
+		vdda-1p2-supply = <&vreg_l1c>;
+		refgen-supply = <&refgen>;
 
 		qcom,ctrl-supply-entries {
 			#address-cells = <1>;
@@ -473,6 +479,8 @@
 						00 00 8a 8a];
 		qcom,platform-regulator-settings = [1d 1d 1d 1d 1d];
 
+		vdda-0p9-supply = <&vreg_l4a>;
+
 		qcom,phy-supply-entries {
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -512,6 +520,8 @@
 						00 00 0a 0a
 						00 00 0a 0a
 						00 00 8a 8a];
+
+		vdda-0p9-supply = <&vreg_l4a>;
 
 		qcom,phy-supply-entries {
 			#address-cells = <1>;
@@ -747,4 +757,20 @@
 		"dsi0_phy_pll_out_dsiclk",
 		"dsi1_phy_pll_out_byteclk",
 		"dsi1_phy_pll_out_dsiclk";
+};
+
+&mdss0{
+	status = "disabled";
+};
+
+&mdss0_dp0 {
+	status = "disabled";
+};
+
+&mdss0_dp0_out {
+	status = "disabled";
+};
+
+&mdss0_edp_phy {
+	status = "disabled";
 };

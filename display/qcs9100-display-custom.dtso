@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "sa8775p-sde.dtsi"
+#include "qcs9100-sde-display-custom.dtsi"
+/ {
+	model = "Qualcomm Technologies, Inc. QCS9075 RB8";
+	compatible = "qcom,qcs9075-rb8", "qcom,qcs9075", "qcom,sa8775p";
+};

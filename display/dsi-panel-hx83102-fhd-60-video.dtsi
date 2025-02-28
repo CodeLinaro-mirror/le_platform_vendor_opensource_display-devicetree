@@ -1,0 +1,101 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) 2025 Qualcomm Innovation Center, Inc. All rights reserved.
+ */
+
+&mdss_mdp0 {
+	dsi_hx83102_fhd_60_video: qcom,mdss_dsi_hx83102_fhd_60_video {
+		qcom,mdss-dsi-panel-name =
+			"hx83102 lcd video mode dsi Himax panel";
+		qcom,mdss-dsi-panel-type = "dsi_video_mode";
+		qcom,dsi-ctrl-num = <0>;
+		qcom,dsi-phy-num = <0>;
+		qcom,mdss-dsi-virtual-channel-id = <0>;
+		qcom,mdss-dsi-stream = <0>;
+		qcom,mdss-dsi-bpp = <24>;
+		qcom,mdss-dsi-border-color = <0>;
+		qcom,mdss-dsi-traffic-mode = "non_burst_sync_event";
+		qcom,mdss-dsi-bllp-power-mode;
+		qcom,mdss-dsi-bllp-eof-power-mode;
+		qcom,mdss-dsi-lane-0-state;
+		qcom,mdss-dsi-lane-1-state;
+		qcom,mdss-dsi-lane-2-state;
+		qcom,mdss-dsi-lane-3-state;
+		qcom,mdss-dsi-dma-trigger = "trigger_sw";
+		qcom,mdss-dsi-mdp-trigger = "none";
+		qcom,mdss-dsi-reset-sequence = <1 10>, <0 10>, <1 10>;
+		qcom,mdss-dsi-tx-eot-append;
+		qcom,adjust-timer-wakeup-ms = <1>;
+		qcom,mdss-pan-physical-width-dimension = <141>;
+                qcom,mdss-pan-physical-height-dimension = <226>;
+
+		qcom,mdss-dsi-display-timings {
+			timing@0 {
+				cell-index = <0>;
+				qcom,mdss-dsi-panel-width = <1200>;
+				qcom,mdss-dsi-panel-height = <1920>;
+				qcom,mdss-dsi-h-front-porch = <56>;
+				qcom,mdss-dsi-h-back-porch = <28>;
+				qcom,mdss-dsi-h-pulse-width = <10>;
+				qcom,mdss-dsi-h-sync-skew = <0>;
+				qcom,mdss-dsi-v-back-porch = <38>;
+				qcom,mdss-dsi-v-front-porch = <180>;
+				qcom,mdss-dsi-v-pulse-width = <8>;
+				qcom,mdss-dsi-panel-framerate = <60>;
+				qcom,mdss-dsi-on-command = [
+					39 01 00 00 00 00 04 B9 83 10 2E
+					39 01 00 00 00 00 02 E9 C3
+					39 01 00 00 00 00 02 D0 05
+					39 01 00 00 00 00 02 E9 00
+					39 01 00 00 00 00 05 D1 67 0C FF 05
+					39 01 00 00 00 00 12 B1 10 FA AF AF 2B 2B A2 43 57 38 38 38 38 22 21 15 00
+					39 01 00 00 00 00 03 D2 2B 2B
+					39 01 00 00 00 00 11 B2 00 B0 47 80 00 2C B4 2B 11 11 00 00 15 20 D7 00
+					39 01 00 00 00 00 0C B4 AC 64 01 01 AC 64 AC 64 01 A4 01
+					39 01 00 00 00 00 09 BA 70 03 A8 85 F2 00 C0 0D
+					39 01 00 00 00 00 04 BF FC 85 80
+                    39 01 00 00 00 00 0F C0 23 23 22 11 A2 17 00 80 00 00 08 00 63 63
+					39 01 00 00 00 00 02 C7 30
+					39 01 00 00 00 00 08 C8 00 04 04 00 82 13 FF
+					39 01 00 00 00 00 06 CB 00 13 08 02 2F
+					39 01 00 00 00 00 02 CC 02
+					39 01 00 00 00 00 2C D3 00 00 00 00 3C 04 00 00 00 4B 40 A4 4F 2B 2B 04 04 32 10 25 00 25 32 17 AB 07 AB 54 17 B0 07 B0 00 00 21 38 01 55 21 38 01 55 0F
+					39 01 00 00 00 00 2D D5 18 18 18 18 18 18 18 18 18 18 18 18 2A 2B 1A 1A 1B 1B 24 25 26 27 28 29 2A 2B 00 01 02 03 04 05 06 07 08 09 0A 0B 20 21 18 18 18 18
+					39 01 00 00 00 00 19 D8 AA AA AA AA AA A0 AA AA AA AA AA A0 AA AA EA AA AA A0 AA AA EA AA AA A0
+					39 01 00 00 00 00 2F E0 00 01 04 08 0E 0B 1D 22 29 26 43 4F 5A 6F 73 82 8F A6 A7 53 5A 62 65 00 01 04 08 0E 0B 1D 22 29 26 43 4F 5A 6F 73 82 8F A6 A7 53 5B 66 73
+					39 01 00 00 00 00 05 E7 12 13 02 02
+					39 01 00 00 00 00 02 BD 01
+					39 01 00 00 00 00 05 B1 01 9B 01 31
+					39 01 00 00 00 00 0C D3 01 00 FC 00 00 11 10 00 0A 00 01
+					39 01 00 00 00 00 19 D8 FF FF FF FF FF F0 FF FF FF FF FF F0 55 55 55 55 55 50 55 55 55 55 55 50
+					39 01 00 00 00 00 02 E7 01
+					39 01 00 00 00 00 02 BD 02
+					39 01 00 00 00 00 07 B4 4E 00 33 11 33 88
+					39 01 00 00 00 00 04 BF F2 00 02
+					39 01 00 00 00 00 06 CB 00 03 00 01 84
+					39 01 00 00 00 00 0D D8 FF FF FF FF FF F0 FF FF FF FF FF F0
+					39 01 00 00 00 00 02 BD 03
+					39 01 00 00 00 00 19 D8 AA AB EA AA AA A0 AA AB EA AA AA A0 AA AF FF FF FE A0 AA AF FF FF FE A0
+					39 01 00 00 00 00 02 BD 00
+					39 01 00 00 00 00 02 E9 CD
+					39 01 00 00 00 00 02 BB 01
+					39 01 00 00 00 00 02 E9 00
+					39 01 00 00 00 00 03 B8 40 00
+					39 01 00 00 00 00 02 BD 01
+					39 01 00 00 00 00 02 B8 15
+					39 01 00 00 00 00 02 BD 00
+					39 01 00 00 00 00 03 E1 00 03
+					39 01 00 00 00 00 04 B9 00 00 00
+					05 01 00 00 78 00 01 11
+					05 01 00 00 14 00 01 29
+				];
+				qcom,mdss-dsi-off-command = [
+					05 01 00 00 14 00 01 28
+					05 01 00 00 32 00 01 10
+				];
+                		qcom,mdss-dsi-on-command-state = "dsi_lp_mode";
+				qcom,mdss-dsi-off-command-state = "dsi_hs_mode";
+			};
+		};
+	};
+};
