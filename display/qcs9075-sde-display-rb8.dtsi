@@ -9,11 +9,15 @@
 #include "sa8775p-sde-display-pinctrl.dtsi"
 #include <dt-bindings/gpio/gpio.h>
 
-&expander3{
+&expander0 {
 	vcc-supply = <&vreg_s4a>;
 };
 
-&sde_dsi0{
+&expander3 {
+	vcc-supply = <&vreg_s4a>;
+};
+
+&sde_dsi0 {
 	qcom,panel-te-source = <0>;
 	qcom,platform-te-gpio = <&tlmm 82 0>;
 
@@ -25,7 +29,8 @@
 	pinctrl-1 = <&sde_te_suspend>;
 	qcom,dsi-default-panel = <&dsi_sw43404_amoled_video>;
 };
-/{
+
+&soc {
 	display_panel_avdd: display_gpio_regulator@1 {
 		compatible = "regulator-fixed";
 		regulator-name = "display_panel_avdd";
@@ -60,15 +65,15 @@
 	};
 };
 
-&sde_dsi1{
+&sde_dsi1 {
 	status = "disabled";
 };
 
-&sde_edp0{
+&sde_edp0 {
 	status = "disabled";
 };
 
-&sde_edp1{
+&sde_edp1 {
 	status = "disabled";
 };
 
@@ -90,15 +95,17 @@
 	qcom,mdss-dsi-bl-min-level = <1>;
 	qcom,mdss-dsi-bl-max-level = <1023>;
 	qcom,mdss-brightness-max-level = <255>;
-	qcom,platform-reset-gpio = <&expander3 0 0>;
+	qcom,platform-reset-gpio = <&expander3 0 GPIO_ACTIVE_HIGH>;
+	qcom,panel-mode-gpio = <&expander0 4 GPIO_ACTIVE_LOW>;
+	qcom,mdss-dsi-mode-sel-gpio-state = "low";
 	qcom,mdss-dsi-panel-test-pin = <&tlmm 136 0>;
 
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
 
 	qcom,mdss-dsi-display-timings {
 		timing@0 {
-			qcom,mdss-dsi-panel-phy-timings = [00 14 05 05 1f 1e 05
-				05 03 02 04 00 12 15];
+			qcom,mdss-dsi-panel-phy-timings = [00 14 05 05 13 1E 05
+				05 06 02 04 00 12 0A];
 			qcom,display-topology = <2 2 1>;
 			qcom,default-topology-index = <0>;
 			qcom,partial-update-enabled = "single_roi";
@@ -120,19 +127,21 @@
 	qcom,mdss-dsi-bl-min-level = <1>;
 	qcom,mdss-dsi-bl-max-level = <1023>;
 	qcom,mdss-brightness-max-level = <255>;
-	qcom,platform-reset-gpio = <&expander3 0 0>;
+	qcom,platform-reset-gpio = <&expander3 0 GPIO_ACTIVE_HIGH>;
+	qcom,panel-mode-gpio = <&expander0 4 GPIO_ACTIVE_LOW>;
+	qcom,mdss-dsi-mode-sel-gpio-state = "low";
 	qcom,mdss-dsi-panel-test-pin = <&tlmm 136 0>;
-
 	qcom,dsi-select-clocks = "pll_byte_clk0", "pll_dsi_clk0";
+	qcom,dsi-dyn-clk-enable;
+	qcom,dsi-dyn-clk-type = "constant-fps-adjust-hfp";
 
 	qcom,mdss-dsi-display-timings {
 			timing@0 {
-			qcom,mdss-dsi-panel-phy-timings = [00 35 0d 0d 1f 28 0d
-				0e 0e 0c 02 04 2a 12];
+			qcom,mdss-dsi-panel-phy-timings = [00 14 05 05 13 1e 05
+				05 06 02 04 00 12 0a];
 			qcom,display-topology = <2 2 1>;
 			qcom,default-topology-index = <0>;
-			qcom,partial-update-enabled = "single_roi";
-			qcom,panel-roi-alignment = <720 180 180 180 1440 180>;
+			qcom,dsi-dyn-clk-list = <534712320 532484352 530256384>;
 		};
 	};
 };
